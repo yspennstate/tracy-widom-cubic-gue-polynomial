@@ -1,0 +1,859 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tracy-Widom fluctuations for the cubic polynomial XYZ+ZYX},pdfauthor={Yitzchak Shmalo}}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\Maps}{\mathfrak M}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\AP}{\mathfrak A}
+\newcommand{\Ln}{\mathsf L}
+\newcommand{\eps}{\varepsilon}
+
+\title{Tracy--Widom fluctuations for the cubic polynomial \texorpdfstring{$XYZ+ZYX$}{XYZ+ZYX}}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the largest eigenvalue of $M_n=XYZ+ZYX$, where $X$, $Y$, $Z$ are independent $n\times n$ GUE matrices, has Tracy--Widom fluctuations of order $n^{-2/3}$: the variable $(\beta n)^{2/3}(\lambda_{\max}(M_n)/E-1)$ converges to the Tracy--Widom law of the unitary ensemble, where $E\approx3.7445$ is the right edge of the limiting spectrum and $\beta\approx1.0681$ is explicit. More precisely, the rescaled extreme eigenvalues at the two ends of the spectrum converge jointly to two independent Airy point processes, so that the rescaled operator norm converges to the maximum of two independent Tracy--Widom variables. The proof compares the genus expansion of the joint moments of $M_n$ with that of a single GUE matrix. Plane trees are summed by a $5\times5$ matrix resolvent, each edge of the remaining finite graph becomes a chain operator with a rank-one singularity at the spectral edge, and an identity at the trivalent vertices makes every constant of the model cancel.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60B20 (primary); 15B52, 46L54 (secondary).
+
+\noindent\emph{Keywords.} Gaussian unitary ensemble; noncommutative polynomial; edge universality; Tracy--Widom law; genus expansion; strong convergence.
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:model}%
+Let $X$, $Y$, $Z$ be independent $n\times n$ GUE matrices, normalized by $\E|X_{ab}|^2=1/n$, and let
+\[
+ M_n=XYZ+ZYX .
+\]
+The matrix $M_n$ is self-adjoint. By the theorem of Haagerup and Thorbj\o rnsen \cite{HT}, its operator norm converges to the norm of $xyz+zyx$, where $x$, $y$, $z$ are free semicircular elements in the sense of Voiculescu \cite{Voi}; see the survey \cite{vH} for the many developments of this phenomenon. The question treated here is the size and the law of the fluctuations of the edge. A single GUE matrix has a largest eigenvalue which fluctuates on the scale $n^{-2/3}$ around $2$, with the Tracy--Widom limit \cite{TW,For}. One expects the same for polynomials in several matrices away from degenerate cases, but for general polynomials of arbitrary degree the best known rate is $n^{-1/2}$ \cite{Par,CGvH}. The scale $n^{-2/3}$ was known for the norm of a large class of quadratic polynomials of Wigner matrices \cite{FKN} (see the discussion by van Handel \cite[Section~6.7]{vH}), for small perturbations of GUE matrices \cite{FG}, and, as convergence of the correlation kernel to the Airy kernel, for products of a fixed number of complex Ginibre matrices multiplied by their adjoints, which are polynomials in GUE matrices with a determinantal structure \cite{LWZ}. We prove that for the cubic polynomial $XYZ+ZYX$ the edge fluctuates on the scale $n^{-2/3}$, with the same limit statistics as for a single GUE matrix.
+
+Throughout, \phantomsection\label{nt:basic}$\E$ and $\Pb$ denote expectation and probability, and $\Tr$ is the trace, not normalized. To state the result, let
+\phantomsection\label{nt:consts}%
+\begin{equation}\label{eq:consts}
+ \tau=\frac{\sqrt{33}-3}{12},\quad \Phi(w)=(1+2w)^2(1+w)^2,\quad E=\sqrt{\frac{\Phi(\tau)}{\tau}},\quad \beta=4\sqrt{\frac{\Phi(\tau)}{\Phi''(\tau)}},
+\end{equation}
+so that $\tau$ is the positive root of $6\tau^2+3\tau=1$ and $E\approx3.74448$, $\beta\approx1.06806$.
+
+\phantomsection\label{nt:ev}%
+Put $\Ln_n=(\beta n)^{2/3}$, let $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_n$ be the eigenvalues $\lambda_i$ of $M_n$, write $\lambda_{\max}=\lambda_1$, so that the operator norm is $\|M_n\|=\max(\lambda_1,-\lambda_n)$, and set
+\phantomsection\label{nt:chi}%
+\[
+ \chi^+_{n,i}=\Ln_n\Bigl(\frac{\lambda_i}{E}-1\Bigr),\qquad \chi^-_{n,i}=\Ln_n\Bigl(-\frac{\lambda_{n+1-i}}{E}-1\Bigr).
+\]
+\phantomsection\label{nt:airy}%
+Recall that the Airy point process $(a_i)_{i\ge1}$, $a_1>a_2>\dots$, is the determinantal process on $\R$ with kernel $(\Ai(x)\Ai'(y)-\Ai'(x)\Ai(y))/(x-y)$, where $\Ai$ is the Airy function; $(a'_i)_{i\ge1}$ will denote an independent copy of it. Recall also that $F_2(s)=\Pb(a_1\le s)$ is the distribution function of the Tracy--Widom law of the unitary ensemble \cite{TW}.
+
+\begin{theorem}\label{thm:main}
+For every fixed $k\ge1$ the vector
+\[
+ (\chi^+_{n,1},\dots,\chi^+_{n,k},\,\chi^-_{n,1},\dots,\chi^-_{n,k})
+\]
+converges in distribution to $(a_1,\dots,a_k,a'_1,\dots,a'_k)$, where $(a_i)$ and $(a'_i)$ are two independent copies of the Airy point process.
+\end{theorem}
+
+In words, the $k$ largest and the $k$ smallest eigenvalues of $M_n$, measured from $\pm E$ in units of $E/\Ln_n$, behave in the limit like the $k$ largest eigenvalues of two unrelated GUE matrices.
+
+\begin{corollary}\label{cor:norm}
+As $n\to\infty$, for every $s\in\R$,
+\[
+ \Pb\Bigl\{\Ln_n\Bigl(\frac{\lambda_{\max}(M_n)}{E}-1\Bigr)\le s\Bigr\}\to F_2(s),\qquad
+ \Pb\Bigl\{\Ln_n\Bigl(\frac{\|M_n\|}{E}-1\Bigr)\le s\Bigr\}\to F_2(s)^2 .
+\]
+In particular $n^{2/3}(\|M_n\|-E)$ is tight and converges in distribution to $E\beta^{-2/3}\approx3.584$ times the maximum of two independent Tracy--Widom variables.
+\end{corollary}
+
+The same counting also bounds the upper tail uniformly in $n$, see \cref{prop:tail}. The limit law is that of the GUE, and the polynomial enters only through the two constants $E$ and $\beta$. They are read from the limiting spectral density of $M_n$, shown in \cref{fig:density}, which near its right end behaves like $\beta\sqrt{E-x}/(\pi E^{3/2})$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.8\textwidth}{!}{\input{fig_density.tex}}
+\caption{The limiting spectral density of $XYZ+ZYX$, supported on $[-E,E]$, computed from the algebraic equation \eqref{eq:quartic}. \Cref{thm:main} describes the eigenvalues within a distance of order $n^{-2/3}$ of the two edges.}
+\label{fig:density}
+\end{figure}
+
+\paragraph{Earlier work.}
+Edge statistics are understood for Wigner matrices, by the moment method of Soshnikov \cite{Sos}, and for many other ensembles. For several matrices, Figalli and Guionnet constructed approximate transport maps and showed that the eigenvalues of a small perturbation $X_i+\eps P_i(X)$ of independent GUE matrices have the bulk and edge fluctuations of the GUE \cite[Corollary~2.10]{FG}; $XYZ+ZYX$ is not of this form. Local laws for polynomials of Wigner matrices were obtained for the anticommutator by Anderson \cite{And} and under general conditions by Erd\H os, Kr\"uger and Nemish \cite{EKN}, and Fronk, Kr\"uger and Nemish \cite{FKN} proved the optimal norm convergence rate for a large class of quadratic polynomials. Guionnet, Huang and Wang \cite{GHW} recently proved bulk universality for a large class of polynomials of Wigner matrices. Large deviations of the largest eigenvalue of polynomials in Gaussian matrices are studied in \cite{GHR}.
+
+\paragraph{The argument.}
+The joint moments of traces of $M_n$ are sums over maps with labelled faces, graded by genus. We read the words of $(xyz+zyx)^j$ with a five-state automaton (\cref{sec:maps}), so that the trees hanging from a map can be summed by a $5\times5$ resolvent, which is explicit (\cref{sec:tree}). What is left after the trees are removed is a map with finitely many shapes for each genus and number of faces. Each of its edges carries a chain of arbitrary length, and the sum over chains is the inverse of an operator on $5\times5$ matrices which becomes singular at the edge, with a one-dimensional kernel (\cref{sec:chain}). Only trivalent shapes survive at the scale $n^{-2/3}$, and at each vertex one contracts three copies of the kernel. A second-order identity shows that the resulting constant is exactly $\beta$, so that the limit of every term which has such shapes is the term given by Okounkov's trivalent graphs for the GUE \cite{Ok} (\cref{sec:schemes}). The last step turns these statements about the lengths of the faces into statements about the eigenvalues (\cref{sec:eigen,sec:proof}). The same computation is run for $M_n$ and for a single GUE matrix, and the limits are compared term by term.
+
+\section{Words, pairings and maps}\label{sec:maps}
+
+\phantomsection\label{nt:p}%
+It is convenient to treat $M_n$ together with a single GUE matrix. For $p\in\{1,3\}$ let $M_{n,p}$ be $X$ if $p=1$ and $XYZ+ZYX$ if $p=3$; we drop $n$ and write $M_p$. We also write $E_p$ and $\beta_p$ for the edge constants, $E_1=2$, $\beta_1=2\sqrt2$, $E_3=E$, $\beta_3=\beta$, and the index $p$ is omitted when only one value of $p$ is in play.
+
+\phantomsection\label{nt:automaton}%
+The expansion of $(xyz+zyx)^j$ consists of $2^j$ words of length $3j$. These are the words read along the closed paths of length $3j$ from the state $0$ in the automaton of \cref{fig:automaton}, with state set $\Vs=\{0,1,2,3,4\}$, and each word corresponds to exactly one path. For $p=1$ we take $\Vs=\{0\}$ with a single loop labelled $x$. Let $\Lambda_p$ be the set of letters, $\Lambda_1=\{x\}$ and $\Lambda_3=\{x,y,z\}$, and for $l\in\Lambda_p$ let $A_l$ be the $\Vs\times\Vs$ matrix with $(A_l)_{vw}=1$ if there is an arrow from $v$ to $w$ labelled $l$, and $0$ otherwise.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, st/.style={circle,draw,inner sep=1pt,minimum size=6mm}]
+\node[st] (0) at (0,0) {$0$};
+\node[st] (1) at (2.3,1.1) {$1$};
+\node[st] (2) at (2.3,-1.1) {$2$};
+\node[st] (3) at (-2.3,1.1) {$3$};
+\node[st] (4) at (-2.3,-1.1) {$4$};
+\draw[->] (0) -- node[above] {$x$} (1);
+\draw[->] (1) -- node[right] {$y$} (2);
+\draw[->] (2) -- node[below] {$z$} (0);
+\draw[->] (0) -- node[above] {$z$} (3);
+\draw[->] (3) -- node[left] {$y$} (4);
+\draw[->] (4) -- node[below] {$x$} (0);
+\end{tikzpicture}
+\caption{The automaton reading the words of $(xyz+zyx)^j$. The right loop reads $xyz$ and the left loop reads $zyx$.}
+\label{fig:automaton}
+\end{figure}
+
+We use the genus expansion of Gaussian matrices \cite[Chapters~1 and~5]{MS}. For words $w_1,\dots,w_f$ in independent GUE matrices, the joint cumulant $\kappa(\Tr w_1,\dots,\Tr w_f)$ is a sum over the pairings of the letters which match equal letters and give a connected surface when the $f$ polygons with sides labelled by the words are glued accordingly. A pairing with $m$ pairs whose surface has genus $g$ and $v'$ vertices contributes $n^{v'-m}=n^{2-2g-f}$.
+
+\phantomsection\label{nt:maps}%
+A \emph{decorated map} is a connected map on a closed oriented surface with $f$ faces labelled $1,\dots,f$, together with a state in $\Vs$ and a letter in $\Lambda_p$ on every dart (side of an edge), such that along each face a dart with state $v$ and letter $l$ is followed by a dart whose state is the end of the arrow $(v,l)$, and such that the two darts of an edge carry the same letter. Every closed path of the automaton visits the state $0$ exactly once in $p$ steps. Hence the face $i$ has length $pj_i$, where $j_i\ge1$ is the number of its darts in state $0$. We write $g$ for the genus, $f$ for the number of faces and
+\begin{equation}\label{eq:q}
+ q=2g+f-2 .
+\end{equation}
+\phantomsection\label{nt:Maps}%
+We write $\Maps_{g,f}$ for the set of isomorphism classes of decorated maps, and $\Aut\mm$ for the group of orientation-preserving automorphisms of $\mm\in\Maps_{g,f}$ which keep face labels, states and letters. The dependence on $p$ is left out of the notation.
+
+\begin{lemma}\label{lem:cumulant}
+For $j_1,\dots,j_f\ge1$,
+\[
+ \kappa\bigl(\Tr M_p^{j_1},\dots,\Tr M_p^{j_f}\bigr)=\sum_{g\ge0}n^{-q}\sum_{\mm\in\Maps_{g,f},\ j_i(\mm)=j_i}\frac{j_1j_2\cdots j_f}{|\Aut\mm|}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding the traces, a term of the genus expansion is a choice of a closed path from $0$ of length $pj_i$ for each $i$, and of a connected pairing of equal letters. This is a decorated map with face lengths $pj_i$ on which one dart in state $0$ has been marked on every face. The face $i$ has $j_i$ darts in state $0$. An automorphism of a connected map which fixes one dart is the identity, so $\Aut\mm$ acts freely on the $j_1\cdots j_f$ choices of marked darts, and the class $\mm$ is obtained $j_1\cdots j_f/|\Aut\mm|$ times.
+\end{proof}
+
+\section{The planar resolvent}\label{sec:tree}
+
+\phantomsection\label{nt:T}%
+For $v,w\in\Vs$ let $T(u)_{vw}$ be the sum of $u^{|\pi|}$ over all paths from $v$ to $w$ and all noncrossing perfect matchings $\pi$ of the letters of the path which pair equal letters; here $|\pi|$ is the number of pairs and the empty path is included when $v=w$. Cutting a path at the partner of its first letter gives
+\begin{equation}\label{eq:T}
+ T=I+u\sum_{l\in\Lambda_p}A_lTA_lT ,
+\end{equation}
+which determines $T$ as a formal power series. Let $J$ be the permutation matrix of $(1\,4)(2\,3)$ on $\Vs$ (for $p=1$, $J=1$), and put $C_l=JA_l$. Each $C_l$ is the symmetric matrix of a single edge: $\{0,1\}$ for $x$, $\{2,4\}$ for $y$ and $\{0,3\}$ for $z$ when $p=3$. Finally set
+\phantomsection\label{nt:H}%
+\[
+ H=TJ,\qquad S_u(U)=u\sum_{l\in\Lambda_p}C_lUC_l .
+\]
+
+\begin{lemma}\label{lem:resolvent}
+The matrix $H(u)$ is symmetric with nonnegative coefficients and
+\begin{equation}\label{eq:dyson}
+ H^{-1}=J-S_u(H).
+\end{equation}
+If $p=1$, $H=(1-\sqrt{1-4u})/(2u)$. \phantomsection\label{nt:wsh}If $p=3$, let $w=w(s)$ be the power series solution of $w=s\Phi(w)$, $w(0)=0$, at $s=u^3$, and put $h=1+w$. In the order $(0;1,4;3,2)$ of the states, $H$ is block diagonal with the blocks
+\begin{equation}\label{eq:blocks}
+ (1+2w),\qquad\begin{pmatrix}u^2(1+2w)h^2&h\\ h&u(1+2w)h\end{pmatrix},\qquad\begin{pmatrix}u^2(1+2w)h^2&h\\ h&u(1+2w)h\end{pmatrix}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Reversing all arrows of the automaton gives the automaton relabelled by $J$, so $A_l^{T}=JA_lJ$, and reading paths backwards gives $T^{T}=JTJ$. Hence $H^{T}=JT^{T}=TJ=H$. Substituting $T=HJ$ and $A_l=JC_l$ in \eqref{eq:T} and using $J^2=I$ gives $H=J+u\sum_lJC_lHC_lH$, which is \eqref{eq:dyson}. For $p=1$ this is $H^{-1}=1-uH$. For $p=3$ insert the matrix \eqref{eq:blocks} with unknowns $H_{00}=a$, block $\bigl(\begin{smallmatrix}c&h\\ h&c'\end{smallmatrix}\bigr)$. Then $S_u(H)$ is the diagonal matrix with entries $2uc$, $ua$, $uc'$, $ua$, $uc'$ at the states $0,1,2,3,4$. The equation \eqref{eq:dyson} at the state $0$ reads $1/a=1-2uc$, and on the block $\{1,4\}$ it says that the inverse of the block is $\bigl(\begin{smallmatrix}-ua&1\\ 1&-uc'\end{smallmatrix}\bigr)$; the block $\{3,2\}$ gives the same equations. These give $c'=uah$, $c=u^2ah^2$, $h=1+u^3a^2h^2$ and $a=1+2u^3a^2h^2$. So $a=2h-1=1+2w$ and $w=u^3(1+2w)^2(1+w)^2$. This is the solution with $H(0)=J$, hence the series defined by \eqref{eq:T}.
+\end{proof}
+
+\phantomsection\label{nt:R}%
+Let $R_1=1/4$ and $R_3=E^{-2/3}$, so that $R_p^{p/2}=E_p^{-1}$. For $y\ge0$ let
+\[
+ H(y)=H\bigl(R_pe^{-2y/p}\bigr),\qquad H=H(0).
+\]
+From now on the letter $H$ without an argument means the value at the edge. Let $\mu_j$ be the number of pairs formed by a word of $M_p^j$ and a noncrossing perfect matching of its letters, so that $T_{00}(u)=\sum_j\mu_ju^{pj/2}$ and $\mu_j$ is the $j$-th moment of the limiting spectral measure.
+
+\begin{lemma}\label{lem:edge}
+The series $H(u)$ converges for $0\le u\le R_p$. As $y\downarrow0$,
+\begin{equation}\label{eq:edge}
+ H(y)=H-\sqrt y\,D+yD_2+O(y^{3/2})
+\end{equation}
+with matrices $D$, $D_2$, where $D$ has nonnegative entries, $D_{00}=\beta_p$ and $\Tr(DJ)=p\,\beta_p$. Moreover $H(y)_{00}=\sum_{j\ge0}\mu_jE_p^{-j}e^{-yj}$.
+\end{lemma}
+
+\begin{proof}
+The last formula is the definition of $\mu_j$. For $p=1$, $H(y)=2/(1+\sqrt{1-e^{-2y}})$, which gives all the claims with $D=2\sqrt2$. Let $p=3$. The derivative of $w\mapsto w/\Phi(w)$ has the sign of
+\[
+ (1+2w)(1+w)-4w(1+w)-2w(1+2w)=1-3w-6w^2,
+\]
+so \phantomsection\label{nt:rho}$w/\Phi(w)$ increases on $[0,\tau]$ from $0$ to $\rho=\tau/\Phi(\tau)$ (\cref{fig:critical}). For $0\le s\le\rho$ the iteration $w\mapsto s\Phi(w)$ started at $0$ increases, stays below $\tau$, and converges coefficientwise to the series $w(s)$, which therefore converges and is the inverse of $w/\Phi(w)$ on $[0,\tau]$. Note that $\rho=E^{-2}=R_3^3$, so $u=R_3e^{-2y/3}$ corresponds to $s=\rho e^{-2y}$. The maximum at $\tau$ is nondegenerate, with $(w/\Phi)''(\tau)=-\tau\Phi''(\tau)/\Phi(\tau)^2$, hence $w$ is an analytic function of $\sqrt y$ near $0$ and
+\begin{equation}\label{eq:wexp}
+ \tau-w=2\sqrt{\Phi(\tau)/\Phi''(\tau)}\,\sqrt y+O(y)=\tfrac{\beta}{2}\sqrt y+O(y).
+\end{equation}
+Now \eqref{eq:blocks} gives \eqref{eq:edge}. The entry $(0,0)$ is $1+2w$, so $D_{00}=\beta$; the entries $(1,4),(4,1),(2,3),(3,2)$ are equal to $1+w$, so each contributes $\beta/2$ to $D$. Therefore $\Tr(DJ)=\beta+4\cdot\beta/2=3\beta$. All entries of $H(u)$ increase with $u$, so $D\ge0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=42cm]
+\draw[->] (0,0) -- (0.6,0) node[right] {$w$};
+\draw[->] (0,0) -- (0,0.088) node[above] {$s=w/\Phi(w)$};
+\draw[line width=0.8pt] plot[domain=0:0.56,samples=60] (\x,{\x/((1+2*\x)*(1+\x))^2});
+\draw[dashed] (0.2287,0) -- (0.2287,0.07132) -- (0,0.07132);
+\draw (0.2287,0) -- (0.2287,-0.002) node[below] {$\tau$};
+\draw (0,0.07132) -- (-0.007,0.07132) node[left] {$\rho$};
+\end{tikzpicture}
+\caption{The equation $w=s\Phi(w)$. The two solutions meet at $w=\tau$, $s=\rho$, and this square-root branching is the spectral edge.}
+\label{fig:critical}
+\end{figure}
+
+\phantomsection\label{nt:Gz}%
+Since $\mu_{2k+1}=0$, the Cauchy transform $G(z)=\sum_j\mu_jz^{-j-1}$ of the limiting law for $p=3$ equals $(1+2w(z^{-2}))/z$, and $w=s\Phi(w)$ becomes
+\begin{equation}\label{eq:quartic}
+ G^2(zG+1)^2=2(zG-1).
+\end{equation}
+This is the equation used for \cref{fig:density}; by \eqref{eq:wexp} the density $-\operatorname{Im}G(x+i0)/\pi$ is $\beta\sqrt{E-x}/(\pi E^{3/2})$ to leading order as $x\uparrow E$.
+
+\section{The chain operator}\label{sec:chain}
+
+\phantomsection\label{nt:ops}%
+We work on the space of $\Vs\times\Vs$ matrices with the inner product $\langle U,V\rangle=\Tr(U^{T}V)$. Fix $p$, let $y_i,y_j>0$, write $u_i=R_pe^{-2y_i/p}$ and $H_i=H(y_i)$, and define
+\[
+ S_{ij}(U)=S_{\sqrt{u_iu_j}}(U),\qquad G_{ij}(U)=H_iUH_j,\qquad K_{ij}=\sum_{r\ge0}S_{ij}(G_{ij}S_{ij})^{r}.
+\]
+The operators at $y_i=y_j=0$ are written $S$ and $G$, and $E_{ab}$ denotes the matrix unit with entry $1$ at $(a,b)$. Both are self-adjoint, since $H$ and the matrices $C_l$ are symmetric.
+
+\begin{lemma}\label{lem:converge}
+For $y_i,y_j>0$ the spectral radius of $G_{ij}S_{ij}$ is less than $1$. The series $K_{ij}$ converges, and its matrix in the basis of matrix units has nonnegative entries which do not decrease when $y_i$ or $y_j$ decreases.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:Bmat}%
+Nonnegativity and monotonicity are clear from \cref{lem:resolvent}. By monotonicity it is enough to treat $y_i=y_j$, that is one value $u<R_p$. Differentiating \eqref{eq:dyson} in $u$ gives $H'=B+GS_u(H')$, where $G(U)=HUH$ with $H=H(u)$, and $B=H\bigl(\sum_lC_lHC_l\bigr)H$. Iterating, $\sum_{r\le N}(GS_u)^r(B)\le H'$ entrywise. The matrix $B$ is nonnegative and, for $u>0$, has positive diagonal entries, so $B\ge cI$ entrywise for some $c>0$, and $\sum_r(GS_u)^r(I)\le H'/c$. Now $(GS_u)^r(U)=\sum_{W}P_WUP_W^{T}$, the sum over words $W$ of length $r$ in the matrices $P_l=\sqrt u\,HC_l$. By the Cauchy--Schwarz inequality the $(a,b)$ entry of $(GS_u)^r(E_{kl})$, with $E_{kl}$ a matrix unit, is at most $\bigl([(GS_u)^r(I)]_{aa}[(GS_u)^r(I)]_{bb}\bigr)^{1/2}$. Hence $\sum_r(GS_u)^r$ converges.
+\end{proof}
+
+\begin{lemma}\label{lem:det}
+Let $p=3$, $0\le u\le R_3$, $w=w(u^3)$, and $G(U)=H(u)UH(u)$. Then
+\begin{align}
+ \det(I-GS_u)&=(1-w^2)^3(1+w)(1-3w-6w^2),\label{eq:detm}\\
+ \det(I+GS_u)&=(1-w^2)^3(1-w)(1+w)(1+2w).\label{eq:detp}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Split a matrix into the blocks $(I,I')$ given by the three state blocks $\{0\}$, $\{1,4\}$, $\{3,2\}$ of \eqref{eq:blocks}. The map $U\mapsto HUH$ preserves each block, and the three edges of $C_x$, $C_y$, $C_z$ join the three pairs of distinct blocks.
+
+Take first the part with $I\neq I'$. An entry $(a,b)$ of $S_u(U)$ with $a\in I$, $b\in I'$ is nonzero only if $\{a,b\}$ is the edge joining the two blocks, and then it equals $uU_{ba}$. So $GS_u$ maps the block $(I',I)$ to the line spanned by $HE_{ab}H$ in the block $(I,I')$, and maps $HE_{ab}H$ to $uH_{aa}H_{bb}\,HE_{ba}H$. By \eqref{eq:blocks}, $uH_{aa}H_{bb}=u^3(1+2w)^2(1+w)^2=w$ for each of the three edges. Thus on each of the three unordered pairs of blocks the nonzero part of $GS_u$ is $w$ times a swap of two vectors, with $\det(I\mp\cdot)=1-w^2$.
+
+\phantomsection\label{nt:Uplus}%
+In the diagonal blocks $S_u(U)$ is a diagonal matrix which depends only on the diagonal of $U$. The nonzero eigenvalues of $GS_u$ there are those of the $5\times5$ matrix $v\mapsto\operatorname{diag}\bigl(H\operatorname{diag}(uNv)H\bigr)$, where $N$ is the adjacency matrix of the graph with edges $\{0,1\}$, $\{2,4\}$, $\{0,3\}$. This matrix commutes with the exchange of the blocks $\{1,4\}$ and $\{3,2\}$. Write $c=u^2(1+2w)h^2$, $c'=u(1+2w)h$ and $a=1+2w$. On the symmetric vectors, with coordinates $(v_0,v_1,v_4)$ and $v_3=v_1$, $v_2=v_4$, it acts by
+\[
+ U_+=\begin{pmatrix}0&2ua^2&0\\ uc^2&0&uh^2\\ uh^2&0&uc'^2\end{pmatrix},
+\]
+and on the antisymmetric vectors $(0,r,-t,-r,t)$, in the order $v_0,\dots,v_4$, with $(r,t)=(v_1,v_4)$, by $\bigl(\begin{smallmatrix}0&-uh^2\\ 0&-uc'^2\end{smallmatrix}\bigr)$. Here $uc'^2=w$, $u^2a^2c^2=w^2$ and $u^3a^2h^4=wh^2$. Expanding the determinants gives
+\[
+ \det(I-U_+)=(1-w)(1-2w^2)-2w(1+w)^2=1-3w-6w^2,\qquad\det(I+U_+)=(1+w)(1+2w),
+\]
+and the antisymmetric part contributes $1+w$ to $\det(I-GS_u)$ and $1-w$ to $\det(I+GS_u)$.
+\end{proof}
+
+\phantomsection\label{nt:Q}%
+At $u=R_p$ the determinant \eqref{eq:detm} vanishes, and \eqref{eq:detp} does not, since $w=\tau<1/4$. For $p=1$ the corresponding determinants are $1-uH(u)^2$ and $1+uH(u)^2$, equal to $0$ and $2$ at $u=R_1$. Define
+\[
+ Q=H^{-1}DH^{-1}.
+\]
+
+\begin{lemma}\label{lem:vertex}
+We have $Q=S(D)$, $D=GS(D)$ and $\Tr\bigl((QH)^3\bigr)=\beta_p$.
+\end{lemma}
+
+\begin{proof}
+Insert \eqref{eq:edge} in \eqref{eq:dyson}, where $S_u=e^{-2y/p}S$. The left side is
+\[
+ H(y)^{-1}=H^{-1}+\sqrt y\,H^{-1}DH^{-1}+y\bigl(H^{-1}DH^{-1}DH^{-1}-H^{-1}D_2H^{-1}\bigr)+O(y^{3/2}),
+\]
+and the right side is
+\[
+ J-e^{-2y/p}S(H(y))=J-S(H)+\sqrt y\,S(D)+y\Bigl(\tfrac2pS(H)-S(D_2)\Bigr)+O(y^{3/2}).
+\]
+The terms in $\sqrt y$ give $Q=S(D)$, hence $D=HQH=GS(D)$. In the terms of order $y$, take the inner product with $D$. Since $S$ is self-adjoint, $\langle D,S(D_2)\rangle=\langle Q,D_2\rangle=\langle D,H^{-1}D_2H^{-1}\rangle$, so the two terms containing $D_2$ cancel, and what remains is
+\[
+ \Tr\bigl((HQ)^3\bigr)=\Tr(DQHQ)=\tfrac2p\,\langle D,S(H)\rangle=\tfrac2p\,\Tr(QH).
+\]
+Finally $J=H^{-1}+S(H)$ by \eqref{eq:dyson}, so $\Tr(DJ)=\Tr(DH^{-1})+\langle S(D),H\rangle=2\Tr(QH)$. Hence $\Tr((HQ)^3)=\Tr(DJ)/p=\beta_p$ by \cref{lem:edge}.
+\end{proof}
+
+\phantomsection\label{nt:dp}%
+Define the constants $d_p$ by $d_1=\sqrt2$ and $d_3=\tfrac14\beta(1-\tau^2)^3(1+\tau)(3+12\tau)\approx1.604$.
+
+\begin{lemma}\label{lem:sing}
+Let $y_i=z_i/\Ln$ and $\Ln\to\infty$, with $z_i,z_j$ in a compact subset of $(0,\infty)$. Then, uniformly,
+\begin{align}
+ \det(I-G_{ij}S_{ij})&=d_p\,\Ln^{-1/2}\bigl(\sqrt{z_i}+\sqrt{z_j}\bigr)+O(\Ln^{-1}),\label{eq:detsing}\\
+ K_{ij}(U)&=\frac{\sqrt\Ln}{\beta_p(\sqrt{z_i}+\sqrt{z_j})}\,\langle Q,U\rangle\,Q+O(1),\label{eq:Ksing}
+\end{align}
+and $S_{ij}(I+G_{ij}S_{ij})^{-1}=O(1)$, with $\det(I+G_{ij}S_{ij})\to\det(I+GS)\neq0$. There is also a constant $C$ such that for $0<y\le1/2$ and $y_i=y_j=y$ the entries of $H(y)$ are at most $C$ and those of $K_{ij}$ are at most $C/\sqrt y$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:Amat}%
+The statement about $I+G_{ij}S_{ij}$ follows by continuity from \eqref{eq:detp}. Set $A(y_i,y_j)=I-G_{ij}S_{ij}$ and $A_0=A(0,0)$. By \eqref{eq:edge},
+\[
+ A(y_i,y_j)=A_0+\sqrt{y_i}\,A_1+\sqrt{y_j}\,A_2+O(y_i+y_j),\quad A_1U=D\,S(U)H,\ \ A_2U=H\,S(U)D .
+\]
+For $y_i=y_j=y$, \eqref{eq:detm}, \eqref{eq:wexp} and $1-3w-6w^2=(\tau-w)(3+6\tau+6w)$ give $\det A(y,y)=2d_3\sqrt y+O(y)$; for $p=1$ one has $\det A(y,y)=1-e^{-2y}H(y)^2/4=2d_1\sqrt y+O(y)$. So the determinant has a simple zero in the variable $\sqrt y$, and therefore $A_0$ has rank one less than full. Its kernel is spanned by $D\neq0$ and the kernel of its adjoint $I-SG$ by $Q=S(D)$, by \cref{lem:vertex}. Hence the adjugate of $A_0$ is $U\mapsto c\,\langle Q,U\rangle D$ for a constant $c$, and
+\[
+ \det A(y_i,y_j)=c\bigl(\sqrt{y_i}\,\langle Q,A_1D\rangle+\sqrt{y_j}\,\langle Q,A_2D\rangle\bigr)+O(y_i+y_j).
+\]
+Since $S(D)=Q$ and $D=HQH$, both inner products equal $\Tr((QH)^3)=\beta_p$. Comparing with the case $y_i=y_j$ shows $c\beta_p=d_p$, and \eqref{eq:detsing} follows. Then
+\[
+ A^{-1}=\frac{\operatorname{adj}A}{\det A}=\frac{D\,\langle Q,\cdot\,\rangle}{\beta_p(\sqrt{y_i}+\sqrt{y_j})}+O(1),
+\]
+and $K_{ij}=S_{ij}A^{-1}$ with $S_{ij}=S+O(y_i+y_j)$ and $S(D)=Q$ gives \eqref{eq:Ksing}. For the last claim, $H(y)\le H$ entrywise, $1-3w-6w^2\ge3(\tau-w)$, and $\tau-w(y)\ge c_0\sqrt y$ on $(0,1/2]$ by \eqref{eq:wexp} and monotonicity, so $\det A(y,y)\ge c_1\sqrt y$; for $p=1$ the same lower bound is read from the explicit formula. Now use $K_{ij}=S_{ij}\operatorname{adj}A/\det A$.
+\end{proof}
+
+\section{Schemes}\label{sec:schemes}
+
+\phantomsection\label{nt:W}%
+For $y\in(0,\infty)^f$ and a set $N\subset\{1,\dots,f\}$ of faces let
+\begin{equation}\label{eq:W}
+ W^N_{g,f}(y)=\sum_{\mm\in\Maps_{g,f}}\frac{(-1)^{\sum_{i\in N}j_i(\mm)}}{|\Aut\mm|}\prod_{i=1}^f\bigl(e^{-y_i}/E_p\bigr)^{j_i(\mm)},
+\end{equation}
+and $W_{g,f}=W^{\emptyset}_{g,f}$. The set $N$ will record the faces which belong to the lower edge of the spectrum. If an edge of $\mm$ lies between the faces $i$ and $i'$ and we give it the weight $(u_iu_{i'})^{1/2}$, then the product of the weights of all edges is $\prod_iu_i^{pj_i/2}=\prod_i(e^{-y_i}/E_p)^{j_i}$, which is the weight in \eqref{eq:W}.
+
+\subsection{Pruning}
+
+\phantomsection\label{nt:scheme}%
+Let $q\ge1$. Given $\mm\in\Maps_{g,f}$, delete a vertex of degree one together with its edge, and repeat until there is none; what remains is the core. Then erase the vertices of degree two of the core, joining the edges which meet there. The result is the \emph{scheme} $s$ of $\mm$ (the decomposition used in \cite{CMS}), a map of genus $g$ with $f$ labelled faces and all degrees at least $3$ (\cref{fig:prune}). If $s$ has $e$ edges and $v$ vertices then $v-e+f=2-2g$, that is $v=e-q$, and $3v\le2e$. Hence
+\begin{equation}\label{eq:evq}
+ e\le 3q,\qquad v\le 2q,
+\end{equation}
+with equality exactly when $s$ is trivalent. \phantomsection\label{nt:Sch}%
+In particular there are finitely many schemes; let $\Sch_{g,f}$ be the set of their isomorphism classes. We write $\Aut s$ for the group of orientation-preserving automorphisms of a scheme $s$ which keep face labels.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,vx/.style={circle,fill,inner sep=1.3pt}]
+\begin{scope}
+\draw (0,0) circle (1.1);
+\draw (-1.1,0) -- (1.1,0);
+\foreach \a/\b in {90/90,30/30,210/210}{\node[vx] at (\a:1.1) {};}
+\node[vx] at (-0.2,0) {};
+\node[vx] at (-1.1,0) {}; \node[vx] at (1.1,0) {};
+\draw (90:1.1) -- (0,1.65) node[vx]{}; \draw (0,1.65) -- (-0.4,2.0) node[vx]{}; \draw (0,1.65) -- (0.4,2.0) node[vx]{};
+\draw (30:1.1) -- (1.5,0.8) node[vx]{};
+\draw (-0.2,0) -- (-0.2,0.45) node[vx]{};
+\draw (210:1.1) -- (-1.55,-0.9) node[vx]{};
+\node at (0,-1.6) {\small map $\mm$};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw (0,0) circle (1.1);
+\draw (-1.1,0) -- (1.1,0);
+\foreach \a in {90,30,210}{\node[vx] at (\a:1.1) {};}
+\node[vx] at (-0.2,0) {};
+\node[vx] at (-1.1,0) {}; \node[vx] at (1.1,0) {};
+\node at (0,-1.6) {\small core};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw (0,0) circle (1.1);
+\draw (-1.1,0) -- (1.1,0);
+\node[vx] at (-1.1,0) {}; \node[vx] at (1.1,0) {};
+\node at (0,0.5) {\small $1$}; \node at (0,-0.55) {\small $2$}; \node at (1.55,0.9) {\small $3$};
+\node at (0,-1.6) {\small scheme $s$};
+\end{scope}
+\end{tikzpicture}
+\caption{A map with $g=0$ and $f=3$, its core and its scheme, with $e=3$, $v=2$ and $q=1$.}
+\label{fig:prune}
+\end{figure}
+
+Let \phantomsection\label{nt:darts}$\Delta$ be the set of darts of $s$, let $\alpha$ be the involution of $\Delta$ exchanging the two darts of an edge, $\gamma$ the permutation which sends a dart to the next dart of the same face, and $\sigma=\gamma\alpha$, whose cycles correspond to the vertices. Write $i(\delta)$ for the face of $\delta$. To each $\delta$ attach two states $a_\delta,b_\delta\in\Vs$.
+
+For $\zeta=\pm1$ put $K^\zeta_{ij}=\sum_{r\ge1}\zeta^rS_{ij}(G_{ij}S_{ij})^{r-1}$, so that $K^{+}_{ij}=K_{ij}$ and $K^{-}_{ij}=-S_{ij}(I+G_{ij}S_{ij})^{-1}$, and define
+\phantomsection\label{nt:KK}%
+\[
+ \KK^\zeta_{ij}(a,b;a',b')=\bigl(K^\zeta_{ij}(E_{ba'})\bigr)_{ab'} .
+\]
+
+\begin{proposition}\label{prop:scheme}
+Let $q\ge1$. Then $W^N_{g,f}(y)=\sum_{s\in\Sch_{g,f}}Z^N_s(y)/|\Aut s|$, where, with $Z_s=Z^\emptyset_s$,
+\begin{equation}\label{eq:Zs}
+ Z^N_s(y)=\sum_{(a_\delta,b_\delta)_{\delta\in\Delta}}\ \prod_{\delta\in\Delta}H(y_{i(\delta)})_{b_\delta a_{\gamma\delta}}\prod_{\{\delta,\delta'\}}\KK^{\zeta}_{i(\delta)i(\delta')}(a_\delta,b_\delta;a_{\delta'},b_{\delta'}),
+\end{equation}
+the last product runs over the edges $\{\delta,\delta'=\alpha\delta\}$ of $s$, and $\zeta=-1$ if exactly one of $i(\delta)$, $i(\delta')$ lies in $N$ and $\zeta=1$ otherwise.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:chain}%
+First let $N=\emptyset$. A decorated map with scheme $s$ is obtained by choosing for every edge of $s$ a number $r\ge1$ of core edges and their letters $l_1,\dots,l_r$, and at every corner of the core a plane forest of pendant trees, with states which are consistent along each face. All darts of a forest placed in a corner of the face $i$ belong to that face, and read in order they form a word with a noncrossing matching; summing over forests therefore gives $T(u_i)$, from the state after the preceding core dart to the state before the following one. A core dart with letter $l$ contributes $A_l$, and $T(u_i)A_l=H_iC_l$. Along the face $i$, the dart $\delta$ of $s$ is thus replaced by one factor $H_i$ for the corner preceding it, followed by $P_\delta=C_{l_1}H_iC_{l_2}\cdots H_iC_{l_r}$, taken from $a_\delta$ to $b_\delta$. On the other side $\delta'$ of the same edge the letters are read in the opposite order, $P_{\delta'}=C_{l_r}H_{i'}\cdots H_{i'}C_{l_1}$, where $i'=i(\delta')$ (\cref{fig:chain}). Summing $(P_\delta)_{a_\delta b_\delta}(P_{\delta'})_{a_{\delta'}b_{\delta'}}$ over letters and lengths with weight $(u_iu_{i'})^{r/2}$ gives the $(a_\delta,b_{\delta'})$ entry of $K_{ii'}(E_{b_\delta a_{\delta'}})$, because $S_{ii'}(G_{ii'}S_{ii'})^{r-1}(U)=(u_iu_{i'})^{r/2}\sum P_\delta UP_{\delta'}$.
+
+So \eqref{eq:Zs} is the total weight of the decorations of the fixed scheme $s$. The group $\Aut s$ acts on these decorations, two decorations give isomorphic maps if and only if they are in the same orbit, and the stabilizer of a decoration is $\Aut\mm$, since an automorphism of $\mm$ which fixes all darts of $s$ fixes a dart of the connected map $\mm$. Hence $\sum_{\mm}(\text{weight})/|\Aut\mm|=Z_s/|\Aut s|$, summed over the $\mm$ with scheme $s$.
+
+For general $N$, note that $p$ is odd, so that $(-1)^{\sum_{i\in N}j_i}=(-1)^{\sum_{i\in N}pj_i}$ is $-1$ to the number of darts on the faces of $N$. Each edge contributes its two darts, so this is the product of $-1$ over the edges with exactly one side in $N$. Forest edges have both sides on the same face. The sign is therefore accounted for by replacing $u^r$ by $(-u)^r$ on the chains of such edges.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm,vx/.style={circle,fill,inner sep=1.3pt}]
+\foreach \k in {0,3,6,9}{\node[vx] (n\k) at (\k*0.9,0) {};}
+\draw[line width=0.8pt] (n0) -- node[above] {\small $l_1$} (n3) -- node[above] {\small $l_2$} (n6) -- node[above] {\small $l_3$} (n9);
+\draw (n0) -- ++(-0.6,0.6); \draw (n0) -- ++(-0.6,-0.6);
+\draw (n9) -- ++(0.6,0.6); \draw (n9) -- ++(0.6,-0.6);
+\foreach \k in {3,6}{
+ \draw[dashed] (n\k) -- ++(0,0.7) node[vx]{}; \draw[dashed] (n\k) -- ++(0.35,0.55) node[vx]{};
+ \draw[dashed] (n\k) -- ++(-0.15,-0.65) node[vx]{};}
+\node at (4.05,1.35) {\small face $i$: $\ C_{l_1}H_iC_{l_2}H_iC_{l_3}$};
+\node at (4.05,-1.25) {\small face $i'$: $\ C_{l_3}H_{i'}C_{l_2}H_{i'}C_{l_1}$};
+\draw[->] (3.3,0.95) -- (4.8,0.95);
+\draw[->] (4.8,-0.85) -- (3.3,-0.85);
+\end{tikzpicture}
+\caption{An edge of the scheme is a chain of $r\ge1$ edges of the core, here $r=3$. The pendant trees (dashed) at the inner vertices are summed into $H_i$ on one side and $H_{i'}$ on the other.}
+\label{fig:chain}
+\end{figure}
+
+\subsection{The limit of one term}
+
+\phantomsection\label{nt:Omega}%
+From now on $\Ln=(\beta_pn)^{2/3}$, so that $\Ln=\Ln_n$ when $p=3$. For $z\in(0,\infty)^f$ set
+\begin{equation}\label{eq:Omega}
+ \Omega_{g,f}(z)=\sum_{s\in\Sch_{g,f}\ \mathrm{trivalent}}\frac1{|\Aut s|}\prod_{\{\delta,\delta'\}}\frac1{\sqrt{z_{i(\delta)}}+\sqrt{z_{i(\delta')}}},
+\end{equation}
+which does not depend on $p$.
+
+\begin{proposition}\label{prop:limit}
+Let $q\ge1$. As $n\to\infty$, $n^{-q}W^N_{g,f}(z/\Ln)$ converges to $\Omega_{g,f}(z)$ if $N=\emptyset$ or $N=\{1,\dots,f\}$, and to $0$ otherwise.
+\end{proposition}
+
+\begin{proof}
+Take first $N=\emptyset$. By \cref{lem:sing}, $\KK_{ii'}(a,b;a',b')$ equals $\sqrt\Ln\,Q_{ab'}Q_{ba'}/\bigl(\beta_p(\sqrt{z_i}+\sqrt{z_{i'}})\bigr)+O(1)$, and $H(z_i/\Ln)=H+O(\Ln^{-1/2})$. Inserting this in \eqref{eq:Zs}, the leading term contains, for each dart $\delta$, one factor $Q_{a_\delta b_{\alpha\delta}}$ and, after renaming $\delta$ into $\alpha\delta$ in the corner factors, one factor $H_{b_{\alpha\delta}a_{\sigma\delta}}$ (\cref{fig:vertex}). The sum over the states therefore factorizes over the cycles of $\sigma$, and a vertex of degree $k$ gives $\Tr((QH)^k)$. Hence
+\[
+ Z_s(z/\Ln)=\Ln^{e/2}\beta_p^{-e}\prod_{\text{vertices}}\Tr\bigl((QH)^{\deg}\bigr)\prod_{\{\delta,\delta'\}}\frac1{\sqrt{z_{i(\delta)}}+\sqrt{z_{i(\delta')}}}+O(\Ln^{(e-1)/2}).
+\]
+Since $n=\Ln^{3/2}/\beta_p$, we have $n^{-q}\Ln^{e/2}=\beta_p^{q}\Ln^{(e-3q)/2}$. By \eqref{eq:evq} this tends to $0$ unless $s$ is trivalent. In the trivalent case $e=3q$, $v=2q$, and by \cref{lem:vertex} the constants are $\beta_p^{q}\cdot\beta_p^{-3q}\cdot\beta_p^{2q}=1$.
+
+If $N=\{1,\dots,f\}$ no edge has exactly one side in $N$, so $W^N=W$. In the remaining cases the connectedness of the map gives an edge with exactly one side in $N$. Its factor $\KK^{-}$ is $O(1)$ by \cref{lem:sing}, so $Z^N_s(z/\Ln)=O(\Ln^{(e-1)/2})$ and $n^{-q}Z_s^N=O(\Ln^{(e-3q-1)/2})$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[vx/.style={circle,fill,inner sep=1pt}]
+\foreach \a in {90,210,330}{
+ \draw[line width=0.8pt] (\a:0.75) -- (\a:2.0);
+ \node[fill=white,inner sep=1pt] at (\a:1.4) {\small $Q$};}
+\foreach \a/\b in {90/210,210/330,330/450}{
+ \draw[dashed] (\a:0.75) to[bend left=25] (\b:0.75);}
+\foreach \a in {150,270,30}{\node at (\a:0.75) {\small $H$};}
+\foreach \a in {90,210,330}{\node[vx] at (\a:0.75) {};}
+\node at (5.2,0) {$\Tr\bigl(QHQHQH\bigr)=\beta_p$};
+\end{tikzpicture}
+\caption{The contraction at a trivalent vertex. The rank-one part of each chain puts a factor $Q$ on each of its ends, and the trees in the three corners give the three factors $H$.}
+\label{fig:vertex}
+\end{figure}
+
+For example, a single face of genus one has one trivalent scheme, the theta graph on the torus, with automorphism group of order $6$, and $\Omega_{1,1}(z)=\frac16(2\sqrt z)^{-3}=z^{-3/2}/48$. Three faces on the sphere give four schemes, the theta graph and three labellings of the dumbbell (\cref{fig:three}), each with trivial automorphism group, and with \phantomsection\label{nt:ri}$r_i=\sqrt{z_i}$
+\[
+ \Omega_{0,3}(z)=\frac1{(r_1+r_2)(r_2+r_3)(r_3+r_1)}+\sum_{\{i,i',i''\}}\frac1{2r_i(r_i+r_{i'})(r_i+r_{i''})}=\frac1{2r_1r_2r_3},
+\]
+where the sum is over the three choices of the outer face $i$. These are the familiar first terms for the GUE edge \cite{Ok}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[vx/.style={circle,fill,inner sep=1.3pt}]
+\begin{scope}
+\draw (0,0) circle (0.9); \draw (-0.9,0) -- (0.9,0);
+\node[vx] at (-0.9,0){}; \node[vx] at (0.9,0){};
+\node at (0,0.4){\small $1$}; \node at (0,-0.45){\small $2$}; \node at (1.15,0.75){\small $3$};
+\node at (0,-1.4){\small theta, $g=0$};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\draw (-0.9,0) circle (0.45); \draw (0.9,0) circle (0.45); \draw (-0.45,0) -- (0.45,0);
+\node[vx] at (-0.45,0){}; \node[vx] at (0.45,0){};
+\node at (-0.9,0){\small $i'$}; \node at (0.9,0){\small $i''$}; \node at (0,0.55){\small $i$};
+\node at (0,-1.4){\small dumbbell, $g=0$};
+\end{scope}
+\begin{scope}[xshift=7.8cm,yshift=-0.9cm,x=0.6cm,y=0.6cm]
+\draw[dotted] (0,0) rectangle (3,3);
+\node[vx] (A) at (1,1){}; \node[vx] (B) at (2,2){};
+\draw (A) -- (B);
+\draw (A) -- (0,1.5); \draw (3,1.5) -- (B);
+\draw (A) -- (1.5,0); \draw (1.5,3) -- (B);
+\node at (1.5,-0.8){\small theta, $g=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Trivalent schemes with $q=1$. On the right the opposite sides of the square are identified, giving a torus with one face.}
+\label{fig:three}
+\end{figure}
+
+\subsection{Trees, cycles and large genus}
+
+\phantomsection\label{nt:ell}%
+The two cases $q\le0$ have no trivalent scheme. Let $\ell(y)=\sum_{j\ge1}\mu_jE_p^{-j}e^{-yj}/j$.
+
+\begin{lemma}\label{lem:low}
+We have $W_{0,1}(y)=\ell(y)$, and
+\[
+ \ell(z/\Ln)=\ell(0)+(1-H_{00})\frac z\Ln+\frac23\beta_p\Bigl(\frac z\Ln\Bigr)^{3/2}+O(\Ln^{-2}).
+\]
+For two faces, $W^N_{0,2}(y)=-\log\det(I-\zeta G_{12}S_{12})$, where $\zeta=-1$ if $N$ has one element and $\zeta=1$ otherwise. Consequently $W_{0,2}(z/\Ln)=\tfrac12\log\Ln-\log d_p-\log(\sqrt{z_1}+\sqrt{z_2})+o(1)$, while for $|N|=1$ the function $W^N_{0,2}(z/\Ln)$ tends to the constant $-\log\det(I+GS)$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:cumulant} with $f=1$ and $g=0$, $\sum_{\mm}j/|\Aut\mm|$ over the plane trees with $j_1=j$ is $\mu_j$. This gives $W_{0,1}=\ell$. By \cref{lem:edge}, $\ell'(y)=1-H(y)_{00}=1-H_{00}+\beta_p\sqrt y+O(y)$, and integration gives the expansion.
+
+For $g=0$, $f=2$ the core of $\mm$ is a cycle of some length $r\ge1$ with the two faces on its two sides, and its automorphisms are rotations. As in the proof of \cref{prop:scheme}, its decorations have total weight $(\pm1)^r\sum_{\text{letters}}(u_1u_2)^{r/2}\Tr(H_1C_{l_1}\cdots H_1C_{l_r})\Tr(H_2C_{l_r}\cdots H_2C_{l_1})$, which is $\zeta^r$ times the trace of the operator $(G_{12}S_{12})^r$, and the decorations of the cycle are counted $r$ times. So $W^N_{0,2}=\sum_{r\ge1}\zeta^r\Tr((G_{12}S_{12})^r)/r$. The rest follows from \cref{lem:sing}.
+\end{proof}
+
+\begin{lemma}\label{lem:genus}
+For every $f$ there is a constant $C$ such that for $q\ge1$ and $0<y\le1/2$,
+\[
+ W_{g,f}(y,\dots,y)\le C^q q^q y^{-3q/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:sing}, each term of \eqref{eq:Zs} is a product of $2e$ entries of $H(y)$, bounded by a constant, and $e$ entries of $K$, each at most $C/\sqrt y$. There are $|\Vs|^{4e}$ terms, so $Z_s(y)\le C^{e}y^{-e/2}$. To count schemes, label the $2e$ darts. A map is then given by a pairing, of which there are $(2e-1)!!\le 2^ee!$, and a permutation of the darts with $v$ cycles (the vertices), of which there are at most $(2e)!\,2^{2e}/v!$, together with one of $f!$ labellings of the faces. A connected map with $2e$ darts is obtained from $(2e)!/|\Aut s|$ labellings, hence
+\[
+ \sum_{s\in\Sch_{g,f},\ e\ \text{edges}}\frac1{|\Aut s|}\le f!\,2^{3e}\frac{e!}{v!}\le f!\,2^{3e}e^{q},
+\]
+because $v=e-q$. Now sum over $q<e\le3q$ and use \eqref{eq:evq} and $y<1$.
+\end{proof}
+
+\section{From face lengths to eigenvalues}\label{sec:eigen}
+
+\subsection{Measures on face lengths}
+
+\phantomsection\label{nt:nu}%
+Let $\nu^N_{g,f,n}$ be the measure on $(0,\infty)^f$ which gives the point $(j_1/\Ln,\dots,j_f/\Ln)$ the mass
+\[
+ n^{-q}\sum_{\mm\in\Maps_{g,f},\ j_i(\mm)=j_i}\frac{(-1)^{\sum_{i\in N}j_i}}{|\Aut\mm|}\prod_iE_p^{-j_i},
+\]
+and let $\nu_{g,f,n}=\nu^{\emptyset}_{g,f,n}$. Then $|\nu^N_{g,f,n}|\le\nu_{g,f,n}$ and $\int e^{-z\cdot t}\,d\nu^N_{g,f,n}(t)=n^{-q}W^N_{g,f}(z/\Ln)$. Here $\nu$ and $W$ depend on $p$.
+
+\begin{proposition}\label{prop:measures}
+Fix $f\ge1$. As $n\to\infty$, the measures $\sum_g\nu_{g,f,n}$ converge vaguely on $(0,\infty)^f$ to a measure which is the same for $p=1$ and $p=3$. If $N$ is neither empty nor $\{1,\dots,f\}$, then $\sum_g\nu^N_{g,f,n}\to0$ vaguely.
+\end{proposition}
+
+\begin{proof}
+We first treat one value of $g$. If $q\ge1$, the Laplace transforms of the positive measures $\nu_{g,f,n}$ converge on $(0,\infty)^f$ to $\Omega_{g,f}$ by \cref{prop:limit}, so these measures converge vaguely, and their limit does not depend on $p$. If $N$ is nontrivial, the positive measures $\nu_{g,f,n}+\nu^N_{g,f,n}$ have transforms with the same limit, hence $\nu^N_{g,f,n}\to0$. When $N=\{1,\dots,f\}$, $\nu^N=\nu$.
+
+If $q\le0$, consider instead the measures $\prod_i(1-e^{-t_i})^2\,d\nu_{g,f,n}(t)$. Their Laplace transforms are the second differences, with step $1$ in each variable, of the transforms of $\nu_{g,f,n}$. Second differences annihilate constants and linear functions in the variable concerned. So by \cref{lem:low}, for $(g,f)=(0,1)$ they converge to the second difference of $\tfrac23z^{3/2}$, using $n\beta_p=\Ln^{3/2}$, and for $(g,f)=(0,2)$ to the second difference of $-\log(\sqrt{z_1}+\sqrt{z_2})$; neither depends on $p$. If $f=2$ and $|N|=1$, the second differences of $W^N_{0,2}(z/\Ln)$ tend to $0$, and $\nu^N\to0$ follows as before by adding $\nu$. This proves the claims for each $g$, since $\prod(1-e^{-t_i})^2$ is positive on $(0,\infty)^f$.
+
+\phantomsection\label{nt:box}%
+It remains to control the sum over $g$ on a box $(0,b]^f$. An atom in this box has $j_i\le b\Ln$, so its maps have $m=\tfrac p2\sum j_i\le A\Ln$ edges, where $A=pfb/2$. As $q=m-(\text{number of vertices})<m$, only $q<A\Ln$ occurs. Take $y=q/(2A\Ln)\le1/2$ for all variables. On the box, $y\sum_ij_i\le yfb\Ln\le q$, and \cref{lem:genus} gives
+\[
+ \nu_{g,f,n}\bigl((0,b]^f\bigr)\le e^{q}n^{-q}W_{g,f}(y,\dots,y)\le n^{-q}(3Cq)^q\Bigl(\frac{2A\Ln}{q}\Bigr)^{3q/2}\le\Bigl(\frac{C'}{\sqrt q}\Bigr)^{q},
+\]
+since $\Ln^{3/2}=\beta_pn$. This bound is summable in $g$ uniformly in $n$.
+\end{proof}
+
+\phantomsection\label{nt:nuf}%
+We write $\nu_f$ for the common limit of $\sum_g\nu_{g,f,n}$.
+
+\subsection{Moments of the eigenvalues}
+
+\phantomsection\label{nt:xi}%
+Let $x_1,\dots,x_n$ be the eigenvalues of $M_p/E_p$, and for $\eps\in\{1,-1\}$ define the random measures on $\R$
+\[
+ \xi^\eps_n=\sum_{x_k\neq0}\Bigl(\frac{1+\eps x_k}2\Bigr)^2\delta_{\Ln\log|x_k|},\qquad\eta^\eps_n=\sum_{\eps x_k>0}\delta_{\Ln\log|x_k|}.
+\]
+Near the point $0$, which corresponds to the edges, $\xi^\eps_n$ counts the eigenvalues near $\eps E_p$ and damps those near $-\eps E_p$. For $h$ continuous with compact support in $(0,\infty)$ let
+\phantomsection\label{nt:Ph}%
+\[
+ P_h(r)=\int_0^\infty h(t)e^{tr}\,dt,\qquad P_{n,h}(r)=\frac2\Ln\sum_{k\ge1}h\Bigl(\frac{2k}\Ln\Bigr)e^{2kr/\Ln}.
+\]
+The point of these functions is the identity
+\begin{equation}\label{eq:trace}
+ \int P_{n,h}\,d\xi^\eps_n=\sum_{j\ge1}c^\eps_j\Tr\Bigl(\frac{M_p}{E_p}\Bigr)^j,
+\end{equation}
+where $c^\eps_{2k}=\bigl(h(2k/\Ln)+h((2k-2)/\Ln)\bigr)/(2\Ln)$ and $c^\eps_{2k+1}=\eps\,h(2k/\Ln)/\Ln$ for $k\ge1$, and $c^\eps_1=0$; it is obtained by expanding $(1+\eps x)^2x^{2k}$. Since $h$ is uniformly continuous,
+\begin{equation}\label{eq:jc}
+ j\,c^\eps_j=\eps^j\Bigl(\frac j\Ln h\Bigl(\frac j\Ln\Bigr)+o(1)\Bigr)
+\end{equation}
+uniformly in $j$, and both sides vanish unless $j/\Ln$ lies in a fixed compact subset of $(0,\infty)$.
+
+\phantomsection\label{nt:NN}%
+For signs $\eps=(\eps_1,\dots,\eps_f)$ let $\NN_n=\E\bigl[\xi^{\eps_1}_n\otimes\dots\otimes\xi^{\eps_f}_n\bigr]$, a measure on $\R^f$.
+
+\begin{proposition}\label{prop:moments}
+For every $t\in(0,\infty)^f$, $\limsup_n\int e^{t\cdot r}\,d\NN_n(r)<\infty$. The measures $\NN_n$ converge vaguely to a limit $\NN_\eps$ which does not depend on $p$, and which is the product of $\NN_{(1,\dots,1)}$ in the coordinates with $\eps_i=1$ and the measure of the same kind in the coordinates with $\eps_i=-1$.
+\end{proposition}
+
+\begin{proof}
+Take $h_1,\dots,h_f$ as above. Expand the expectation of the product of the sums \eqref{eq:trace} into cumulants over the set partitions of $\{1,\dots,f\}$. By \cref{lem:cumulant}, the cumulant of a block $B$ is
+\phantomsection\label{nt:kappa}%
+\[
+ \sum_{j}\prod_{i\in B}c^{\eps_i}_{j_i}E_p^{-j_i}\,\kappa\bigl(\Tr M_p^{j_i}:i\in B\bigr)=\sum_g\int\prod_{i\in B}\bigl(t_ih_i(t_i)+o(1)\bigr)\,d\nu^N_{g,|B|,n}(t),
+\]
+where $N=\{i\in B:\eps_i=-1\}$ and we used \eqref{eq:jc}. By \cref{prop:measures} this converges to $\kappa_\infty(B)=\int\prod_{i\in B}t_ih_i(t_i)\,d\nu_{|B|}(t)$ if all $\eps_i$, $i\in B$, are equal, and to $0$ otherwise. Hence
+\begin{equation}\label{eq:factor}
+ \lim_n\int\bigotimes_iP_{n,h_i}\,d\NN_n=\sum_{\pi}\prod_{B\in\pi}\kappa_\infty(B),
+\end{equation}
+the sum over the partitions $\pi$ all of whose blocks have constant sign. The right side does not depend on $p$, and it is the product of the two corresponding expressions for the coordinates of either sign.
+
+For $t\in(0,\infty)^f$ choose $h_i\ge0$ with $h_i\ge1$ on $[t_i/3,t_i/2]\cup[2t_i,3t_i]$. Counting the terms of the sum with $2k/\Ln$ in the second interval when $r\ge0$, and in the first when $r<0$, shows $P_{n,h_i}(r)\ge c\,e^{t_ir}$ for all $r$ and large $n$, with $c>0$. So \eqref{eq:factor} gives the exponential bound, and in particular $\NN_n$ is vaguely relatively compact.
+
+Let $\NN$ be a limit along a subsequence. On compact sets $P_{n,h}\to P_h$ uniformly. If $h$ is supported in $[a,b]$ then $|P_{n,h}(r)|\le C(e^{ar}+e^{br})$, and on the region $\max_i|r_i|>\Lambda$ each product of such exponentials is at most $e^{-a\Lambda/2}$ times an exponential with another vector of positive exponents, obtained by changing one exponent by $\pm a/2$. By the exponential bound the contribution of this region is small uniformly in $n$. Hence the left side of \eqref{eq:factor} equals $\int\bigotimes_iP_{h_i}\,d\NN$. \phantomsection\label{nt:Theta}%
+By Fubini's theorem this is $\int\prod_ih_i(t_i)\,\Theta(t)\,dt$ with $\Theta(t)=\int e^{t\cdot r}\,d\NN(r)$, finite by Fatou's lemma. Since the $h_i$ are arbitrary, $\Theta$ is determined on $(0,\infty)^f$, and $\Theta$ determines $\NN$: the finite measure $e^{r_1+\dots+r_f}d\NN$ has a Laplace transform which is known and finite in a neighbourhood of the origin. So the whole sequence converges, the limit does not depend on $p$, and it factorizes because $\Theta$ does.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+For continuous compactly supported $\varphi_1,\dots,\varphi_f$ on $\R$,
+\[
+ \E\prod_{i=1}^f\int\varphi_i\,d\eta^{\eps_i}_n\ \longrightarrow\ \int\bigotimes_i\varphi_i\,d\NN_\eps .
+\]
+Moreover there is $C$ with $\limsup_n\E\,\eta^{\eps}_n([\Lambda,\infty))\le Ce^{-\Lambda}$ for all $\Lambda\ge0$.
+\end{proposition}
+
+\begin{proof}
+If $r\ge0$ and $\eps x>0$, then $|x|\ge1$ and the weight $((1+\eps x)/2)^2$ is at least $1$. Hence $\eta^\eps_n([\Lambda,\infty))\le\xi^\eps_n([\Lambda,\infty))\le e^{-\Lambda}\int e^{r}d\xi^\eps_n$, and \cref{prop:moments} with $f=1$ gives the second claim.
+
+Let the $\varphi_i$ be supported in $[-\Lambda,\Lambda]$. There $|x|=1+O(1/\Ln)$, so the weight of $\xi^\eps_n$ is $1+O(1/\Ln)$ when $\eps x>0$ and $O(\Ln^{-2})$ when $\eps x<0$. Also every weight of the sign of $x$ is at least $1/4$, so the number of eigenvalues with $|\Ln\log|x||\le\Lambda$ is at most $4(\xi^+_n+\xi^-_n)([-\Lambda,\Lambda])$. Consequently $\int\varphi\,d\eta^\eps_n-\int\varphi\,d\xi^\eps_n$ is bounded by $C\Ln^{-1}(\xi^+_n+\xi^-_n)([-\Lambda,\Lambda])$. All moments of $\xi^\pm_n([-\Lambda,\Lambda])$ are bounded by \cref{prop:moments}, and the first claim follows from the same proposition and H\"older's inequality.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\phantomsection\label{nt:AP}%
+Let $\AP=\sum_i\delta_{a_i}$ be the Airy point process, seen as a random measure, and $\AP'$ an independent copy of it. Let first $p=1$. The points $n^{2/3}(\lambda_i(X)-2)$ converge to the Airy point process \cite{TW,For,Sos}, \cite[Chapter~3]{AGZ}. Here $\Ln=(2\sqrt2\,n)^{2/3}=2n^{2/3}$, so an atom $r$ of $\eta^+_n$ belongs to the eigenvalue $2e^{r/\Ln}=2+r\,n^{-2/3}+O(r^2n^{-4/3})$. Hence $\eta^+_n$ converges in distribution to $\AP$, and by the symmetry $X\mapsto-X$ so does $\eta^-_n$.
+
+The eigenvalues of the GUE form a determinantal process with a projection kernel, so the number $\#$ of them in a Borel set is a sum of independent Bernoulli variables \cite[Theorem~7]{HKPV}. Therefore $\E e^{\theta\#}\le\exp((e^\theta-1)\E\#)$ for $\theta>0$. By \cref{prop:count}, $\E\,\eta^+_n([-\Lambda,\infty))$ is bounded for every $\Lambda$, so all exponential moments of $\eta^\pm_n([-\Lambda,\infty))$ are bounded. Hence the moments of $\int\varphi\,d\eta^+_n$ converge to those of $\int\varphi\,d\AP$, and by \cref{prop:count} $\NN_{(1,\dots,1)}$ is the moment measure $\E\,\AP^{\otimes f}$.
+
+Now let $p=3$. By \cref{prop:count,prop:moments}, the joint moments of the variables $\int\varphi_i\,d\eta^{\eps_i}_n$ for $M_n$ converge to
+\[
+ \E\Bigl[\prod_{\eps_i=1}\int\varphi_i\,d\AP\Bigr]\,\E\Bigl[\prod_{\eps_i=-1}\int\varphi_i\,d\AP\Bigr],
+\]
+which are the joint moments of the corresponding variables built from $\AP$ and $\AP'$. These variables have finite exponential moments, so their joint law is determined by the moments. By the method of moments \cite[Theorem~30.2]{Bill}, applied to linear combinations, $(\eta^+_n,\eta^-_n)$ converges in distribution to $(\AP,\AP')$ for the vague topology.
+
+By the second part of \cref{prop:count}, with probability close to $1$ for large $\Lambda$ no atom lies above $\Lambda$, uniformly in large $n$. Since $\AP$ has infinitely many points and no fixed atoms, the $k$ largest atoms of $\eta^+_n$ and of $\eta^-_n$ converge jointly to $(a_1,\dots,a_k)$ and $(a'_1,\dots,a'_k)$. An atom $r$ of $\eta^+_n$ corresponds to an eigenvalue $\lambda$ of $M_n$ with $\Ln_n(\lambda/E-1)=\Ln_n(e^{r/\Ln_n}-1)=r+o(1)$, and similarly for $\eta^-_n$ and $-M_n$. This proves \cref{thm:main}. Since $\|M_n\|=\max(\lambda_1,-\lambda_n)$, \cref{cor:norm} follows with $\chi^+_{n,1}$ and $\max(\chi^+_{n,1},\chi^-_{n,1})$.\qed
+
+\subsection{A bound on the upper tail}
+
+\begin{proposition}\label{prop:tail}
+There are constants $C,c>0$ such that for all $n\ge1$ and $0\le s\le\Ln_n$,
+\[
+ \Pb\Bigl\{\|M_n\|\ge E\Bigl(1+\frac s{\Ln_n}\Bigr)\Bigr\}\le Ce^{-cs^{3/2}} .
+\]
+\end{proposition}
+
+\begin{proof}
+We take $p=3$ and write $\Ln=\Ln_n$, $M=M_n$. \phantomsection\label{nt:tail}Let $b>0$ with $b\Ln\ge4$, and let $\sum^{*}$ be the sum over the even integers $j$ in $[b\Ln/2,b\Ln]$. Then $\sum^{*}1/j\ge1/8$, and $\Tr M^j\ge\|M\|^j$ for these $j$. Hence, with $x=s/\Ln$,
+\begin{equation}\label{eq:markov}
+ \frac18(1+x)^{b\Ln/2}\,\Pb\{\|M\|\ge E(1+x)\}\le\sum^{*}\frac1j\,\E\Tr\Bigl(\frac ME\Bigr)^j .
+\end{equation}
+By \cref{lem:cumulant} with $f=1$ the right side is $\sum^{*}\sum_g\nu_{g,1,n}(\{j/\Ln\})$. The term with $g=0$ equals $n\sum^{*}\mu_jE^{-j}/j$. Since the limiting law is supported in $[-E,E]$, the numbers $\mu_{2k}E^{-2k}$ do not increase with $k$, and therefore
+\[
+ H_{00}(0)-H_{00}(y)=\sum_j\mu_jE^{-j}(1-e^{-yj})\ge ck\,\mu_{2k}E^{-2k},\qquad y=\frac1{2k},
+\]
+for a constant $c>0$. The left side is $O(\sqrt y)$ by \cref{lem:edge}. So $\mu_{2k}E^{-2k}\le Ck^{-3/2}$, and the term with $g=0$ is at most $Cn(b\Ln)^{-3/2}\le C'b^{-3/2}$. For $g\ge1$ the estimate in the proof of \cref{prop:measures}, with $f=1$ and $A=3b/2$, gives $\nu_{g,1,n}((0,b])\le(C_1b^{3/2}/\sqrt q)^q$, where $C_1$ does not depend on $b$, $n$ or $g$. For $t\ge0$,
+\[
+ \sum_{q\ge1}\frac{t^q}{q^{q/2}}\le\sum_{q\ge1}\frac{t^q}{\sqrt{q!}}\le\Bigl(\sum_{q\ge1}\frac{(2t^2)^q}{q!}\Bigr)^{1/2}\Bigl(\sum_{q\ge1}2^{-q}\Bigr)^{1/2}\le\sqrt2\,t\,e^{t^2} .
+\]
+Since $\log(1+x)\ge x/2$ for $0\le x\le1$, \eqref{eq:markov} gives
+\[
+ \Pb\{\|M\|\ge E(1+x)\}\le C_2\bigl(b^{-3/2}+b^{3/2}e^{C_2b^3}\bigr)e^{-bs/4}
+\]
+with a constant $C_2$. Take $b=\sqrt{s/(8C_2)}$, so that $C_2b^3=bs/8$. For $s\ge1$ and $n$ large the condition $b\Ln\ge4$ holds, and the right side is at most $Ce^{-cs^{3/2}}$. For $s<1$, and for the finitely many remaining $n$, where $s\le\Ln$ is bounded, the bound holds after enlarging $C$.
+\end{proof}
+
+The restriction $s\le\Ln_n$ cannot be dropped: $M_n$ is cubic in Gaussian variables, and for fixed $n$ the probability that $\|M_n\|$ exceeds a large number $t$ is at least $e^{-c_nt^{2/3}}$.
+
+\paragraph{Simulations.}
+\Cref{fig:sim,tab:sim} compare the theorem with samples of $M_n$ for $n$ up to $400$. The agreement is already close at these sizes, and the correlation between the two ends decreases with $n$. For comparison, the Tracy--Widom law has mean $-1.771$ and standard deviation $0.902$, and the maximum of two independent copies has mean $-1.263$ and standard deviation $0.779$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{fig_sim.tex}}
+\caption{Empirical distribution functions of the rescaled largest eigenvalue (left) and norm (right) of $M_n$, with the limits $F_2$ and $F_2^2$ (grey).}
+\label{fig:sim}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & samples & mean of $\chi^+_{n,1}$ & sd & mean of $\chi^-_{n,1}$ & correlation & mean of the norm\\
+\midrule
+50 & 20000 & $-1.698$ & 0.859 & $-1.692$ & 0.080 & $-1.232$\\
+100 & 10000 & $-1.729$ & 0.874 & $-1.729$ & 0.074 & $-1.253$\\
+200 & 5000 & $-1.750$ & 0.892 & $-1.747$ & 0.046 & $-1.258$\\
+400 & 2000 & $-1.776$ & 0.871 & $-1.754$ & 0.031 & $-1.275$\\
+\midrule
+limit & & $-1.771$ & 0.902 & $-1.771$ & 0 & $-1.263$\\
+\bottomrule
+\end{tabular}
+\caption{Sample statistics. The correlation is that of $\chi^+_{n,1}$ and $\chi^-_{n,1}$, and the last column is the mean of $\max(\chi^+_{n,1},\chi^-_{n,1})$.}
+\label{tab:sim}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Does every self-adjoint polynomial in independent GUE matrices have Airy statistics at an edge where its limiting density vanishes like a square root? \Cref{lem:vertex} uses only the equation \eqref{eq:dyson}, its expansion at the edge and the identity $\Tr(DJ)=p\beta_p$, which \cref{lem:edge} obtains from the explicit blocks of this automaton; if that identity is general, so is the cancellation of constants. The proof uses the particular polynomial elsewhere: the transfer matrices have nonnegative entries, which gives the monotonicity in \cref{lem:converge}, and the determinants in \cref{lem:det} are computed for this automaton. For a general polynomial one would have to show directly that $\det(I-G_{ij}S_{ij})$ has a simple zero at the edge. The anticommutator $XY+YX$, for which the optimal norm convergence rate is known \cite{FKN}, is a natural test.
+\item Does \cref{thm:main} hold when $X$, $Y$, $Z$ are Wigner matrices with matching second moments? The proof starts from the Wick formula in \cref{lem:cumulant}. For other entry laws the higher cumulants add further terms to the sum over maps, which are not controlled here. A comparison argument would need a local law up to the edge, and \cite{GHW} carries out the corresponding program in the bulk.
+\item Do GOE and GSE matrices give the orthogonal and symplectic Tracy--Widom laws, with the same $E$ and a rescaled $\beta$? Their maps need not be orientable, so a chain can be glued with a twist. The operator of a twisted chain involves the transpose, and its determinant and kernel at the edge, and the analogue of \cref{lem:vertex}, have to be found.
+\item Are there constants $C,c>0$ with $\Pb\{\lambda_{\max}(M_n)\le E(1-s/\Ln_n)\}\le Ce^{-cs^3}$ for all $n$ and $0\le s\le\Ln_n$? The high moments used for \cref{prop:tail} give an upper bound on the probability of a large eigenvalue, but no upper bound on the probability that every eigenvalue stays well below $E$.
+\item What is the convergence rate in \cref{cor:norm}? For the GUE itself the law is approached at rate $n^{-2/3}$ after the best choice of centering and scaling \cite{JM}. The present proof compares limits of moment measures and gives no rate; one would need the lower order terms in \eqref{eq:edge} and \eqref{eq:Ksing}.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proof uses no computation. The source of this paper, the program \texttt{check.py} which evaluates numerically the identities of \cref{sec:tree,sec:chain}, the programs \texttt{sim.py} and \texttt{figures.py} behind \cref{fig:density,fig:sim,tab:sim}, and the sampled extreme eigenvalues are at \url{https://github.com/yspennstate/tracy-widom-cubic-gue-polynomial}. The research project in which this work was done uses Math Brain (\url{https://github.com/yspennstate/math-brain-public}).
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Ramon van Handel, whose survey raises the question treated here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the question of~\cite{vH} on the scale of edge fluctuations was taken, and directed the work of the agents. Results known before this work include the strong convergence of polynomials in GUE matrices (Haagerup and Thorbj\o rnsen~\cite{HT}), the scale $n^{-2/3}$ for the norm of a large class of quadratic polynomials of Wigner matrices (Fronk, Kr\"uger and Nemish~\cite{FKN}), Airy edge statistics for products of complex Ginibre matrices with their adjoints (Liu, Wang and Zhang~\cite{LWZ}), edge universality for small perturbations (Figalli and Guionnet~\cite{FG}), and the limit laws at the edge of the GUE (Tracy and Widom~\cite{TW}, Forrester~\cite{For}); \cref{thm:main}, \cref{cor:norm} and the arguments of \cref{sec:tree,sec:chain,sec:schemes,sec:eigen,sec:proof} which prove them are the contribution of this paper, and use the classical genus expansion and the determinantal structure of the GUE.
+
+Two agents had separate roles. An OpenAI Codex agent developed a first proof and wrote it out. A Claude (Anthropic) agent (Claude Sonnet 5.6) read that proof as a hostile referee and derived every step again, searched the literature, ran the simulations, drew the figures, compared the bibliography with the records of arXiv and Crossref, and drafted the manuscript. All statements of this paper are proved above. The simulations in \cref{sec:proof} illustrate \cref{thm:main} and enter no proof. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}\raggedright
+
+\bibitem[AGZ]{AGZ} G.~W.~Anderson, A.~Guionnet and O.~Zeitouni, \emph{An introduction to random matrices}, Cambridge University Press, 2010.
+
+\bibitem[An]{And} G.~W.~Anderson, \emph{A local limit law for the empirical spectral distribution of the anticommutator of independent Wigner matrices}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{51} (2015), 809--841.
+
+\bibitem[Bi]{Bill} P.~Billingsley, \emph{Probability and measure}, third edition, Wiley, 1995.
+
+\bibitem[CGvH]{CGvH} C.-F.~Chen, J.~Garza-Vargas and R.~van Handel, \emph{A new approach to strong convergence II. The classical ensembles}, Geom. Funct. Anal. \textbf{36} (2026), 831--890, \url{https://arxiv.org/abs/2412.00593}.
+
+\bibitem[CMS]{CMS} G.~Chapuy, M.~Marcus and G.~Schaeffer, \emph{A bijection for rooted maps on orientable surfaces}, SIAM J. Discrete Math. \textbf{23} (2009), 1587--1611.
+
+\bibitem[EKN]{EKN} L.~Erd\H os, T.~Kr\"uger and Y.~Nemish, \emph{Local laws for polynomials of Wigner matrices}, J. Funct. Anal. \textbf{278} (2020), 108507.
+
+\bibitem[FG]{FG} A.~Figalli and A.~Guionnet, \emph{Universality in several-matrix models via approximate transport maps}, Acta Math. \textbf{217} (2016), 81--176.
+
+\bibitem[Fo]{For} P.~J.~Forrester, \emph{The spectrum edge of random matrix ensembles}, Nuclear Phys. B \textbf{402} (1993), 709--728.
+
+\bibitem[FKN]{FKN} J.~Fronk, T.~Kr\"uger and Y.~Nemish, \emph{Norm convergence rate for multivariate quadratic polynomials of Wigner matrices}, J. Funct. Anal. \textbf{287} (2024), 110647.
+
+\bibitem[GHR]{GHR} A.~Guionnet, J.~Husson and J.~Reker, \emph{Large deviations for the largest eigenvalue of a polynomial in Gaussian matrices}, \url{https://arxiv.org/abs/2610.25353}.
+
+\bibitem[GHW]{GHW} A.~Guionnet, J.~Huang and X.~Wang, \emph{Bulk universality for polynomials of Wigner matrices}, \url{https://arxiv.org/abs/2612.10014}.
+
+\bibitem[HT]{HT} U.~Haagerup and S.~Thorbj\o rnsen, \emph{A new application of random matrices: $\mathrm{Ext}(C^*_{\mathrm{red}}(F_2))$ is not a group}, Ann. of Math. \textbf{162} (2005), 711--775.
+
+\bibitem[HKPV]{HKPV} J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Determinantal processes and independence}, Probab. Surv. \textbf{3} (2006), 206--229.
+
+\bibitem[JM]{JM} I.~M.~Johnstone and Z.~Ma, \emph{Fast approach to the Tracy--Widom law at the edge of GOE and GUE}, Ann. Appl. Probab. \textbf{22} (2012), 1962--1988.
+
+\bibitem[LWZ]{LWZ} D.-Z.~Liu, D.~Wang and L.~Zhang, \emph{Bulk and soft-edge universality for singular values of products of Ginibre random matrices}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{52} (2016), 1734--1762, \url{https://arxiv.org/abs/1412.6777}.
+
+\bibitem[MS]{MS} J.~A.~Mingo and R.~Speicher, \emph{Free probability and random matrices}, Fields Institute Monographs 35, Springer, 2017.
+
+\bibitem[Ok]{Ok} A.~Okounkov, \emph{Random matrices and random permutations}, Int. Math. Res. Not. \textbf{2000}, no.~20, 1043--1095.
+
+\bibitem[Pa]{Par} F.~Parraud, \emph{Asymptotic expansion of smooth functions in polynomials in deterministic matrices and iid GUE matrices}, Comm. Math. Phys. \textbf{399} (2023), 249--294.
+
+\bibitem[So]{Sos} A.~Soshnikov, \emph{Universality at the edge of the spectrum in Wigner random matrices}, Comm. Math. Phys. \textbf{207} (1999), 697--733.
+
+\bibitem[TW]{TW} C.~A.~Tracy and H.~Widom, \emph{Level-spacing distributions and the Airy kernel}, Comm. Math. Phys. \textbf{159} (1994), 151--174.
+
+\bibitem[vH]{vH} R.~van Handel, \emph{The strong convergence phenomenon}, \url{https://arxiv.org/abs/2507.00346}.
+
+\bibitem[Vo]{Voi} D.~Voiculescu, \emph{Limit laws for random matrices and free products}, Invent. Math. \textbf{104} (1991), 201--220.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$X,Y,Z$; $n$ & Independent GUE matrices and their size & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}}\\
+$M_n$ & The cubic polynomial $XYZ+ZYX$ of the three matrices & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}}\\
+$\lambda_i$, $\lambda_{\max}$, $\|M_n\|$ & Eigenvalues of $M_n$ in decreasing order, the largest one, operator norm & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:ev]{p.~\pageref*{nt:ev}}}\\
+$\E$, $\Pb$, $\Tr$ & Expectation, probability, trace without normalization & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:basic]{p.~\pageref*{nt:basic}}}\\
+$\tau$, $\Phi$ & Critical value $(\sqrt{33}-3)/12$ and the polynomial $(1+2w)^2(1+w)^2$ & \mbox{\cref{sec:intro}} & Eq.~\eqref{eq:consts}, \mbox{\hyperref[nt:consts]{p.~\pageref*{nt:consts}}}\\
+$E$, $\beta$ & Right edge of the limiting spectrum and edge constant & \mbox{\cref{sec:intro}} & Eq.~\eqref{eq:consts}, \mbox{\hyperref[nt:consts]{p.~\pageref*{nt:consts}}}\\
+$\Ln_n$ & Edge scale $(\beta n)^{2/3}$ of the cubic polynomial & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:ev]{p.~\pageref*{nt:ev}}}\\
+$\Ln$ & Edge scale $(\beta_pn)^{2/3}$, with the matrix size suppressed & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:Omega]{p.~\pageref*{nt:Omega}}}\\
+$\chi^+_{n,i}$, $\chi^-_{n,i}$ & Rescaled extreme eigenvalues at the upper and at the lower edge & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$a_i$, $a'_i$, $F_2$, $\Ai$ & Airy point processes, Tracy--Widom distribution function, Airy function & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:airy]{p.~\pageref*{nt:airy}}}\\
+$p$; $M_p$; $E_p$, $\beta_p$ & Degree $1$ or $3$; the matrix $X$ or $M_n$; its edge constants & \mbox{\cref{sec:maps}} & Sec.~\ref*{sec:maps}, \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}}\\
+$\Vs$, $\Lambda_p$, $l$, $A_l$ & States, letters, a letter, transition matrix of the letter & \mbox{\cref{sec:maps}} & Sec.~\ref*{sec:maps}, \mbox{\hyperref[nt:automaton]{p.~\pageref*{nt:automaton}}}\\
+$g$, $f$, $q$ & Genus, number of faces, and the exponent $2g+f-2$ & \mbox{\cref{sec:maps}} & Eq.~\eqref{eq:q}, \mbox{\hyperref[eq:q]{p.~\pageref*{eq:q}}}\\
+$\mm$, $\Maps_{g,f}$, $\Aut$, $j_i$ & Decorated map, the set of their classes, automorphisms, length of face $i$ divided by $p$ & \mbox{\cref{sec:maps}} & Sec.~\ref*{sec:maps}, \mbox{\hyperref[nt:maps]{p.~\pageref*{nt:maps}}}; Sec.~\ref*{sec:maps}, \mbox{\hyperref[nt:Maps]{p.~\pageref*{nt:Maps}}}\\
+$\kappa$ & Joint cumulant & \mbox{\cref{sec:maps}} & Lem.~\ref*{lem:cumulant}, \mbox{\hyperref[lem:cumulant]{p.~\pageref*{lem:cumulant}}}\\
+$u$, $T(u)$ & Weight of a pair and the matrix of planar paths & \mbox{\cref{sec:tree}} & Eq.~\eqref{eq:T}, \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+$J$, $C_l$, $H$, $S_u$ & Reversal permutation, edge matrices, $TJ$, the map taking $U$ to $u\sum C_lUC_l$ & \mbox{\cref{sec:tree}} & Sec.~\ref*{sec:tree}, \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$w$, $h$, $s$, $\rho$ & Solution of $w=s\Phi(w)$, the sum $1+w$, the variable $u^3$, the critical value $\tau/\Phi(\tau)$ (in \cref{sec:tree,sec:chain}) & \mbox{\cref{sec:tree}} & Sec.~\ref*{sec:tree}, \mbox{\hyperref[nt:wsh]{p.~\pageref*{nt:wsh}}}; Sec.~\ref*{sec:tree}, \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$R_p$, $H(y)$, $H$ & Critical weight, $H$ at $R_pe^{-2y/p}$, its value at the edge & \mbox{\cref{sec:tree}} & Sec.~\ref*{sec:tree}, \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$\mu_j$ & Moments of the limiting spectral law & \mbox{\cref{sec:tree}} & Sec.~\ref*{sec:tree}, \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$D$, $D_2$ & Coefficients of $-\sqrt y$ and $y$ in $H(y)$ & \mbox{\cref{sec:tree}} & Eq.~\eqref{eq:edge}, \mbox{\hyperref[lem:edge]{p.~\pageref*{lem:edge}}}\\
+$G(z)$ & Cauchy transform of the limiting law (in \cref{sec:tree} only) & \mbox{\cref{sec:tree}} & Eq.~\eqref{eq:quartic}, \mbox{\hyperref[nt:Gz]{p.~\pageref*{nt:Gz}}}\\
+$\langle U,V\rangle$, $E_{ab}$ & $\Tr(U^{T}V)$, matrix unit & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:ops]{p.~\pageref*{nt:ops}}}\\
+$y_i$, $u_i$, $H_i$ & Parameter of face $i$, its weight, $H(y_i)$ & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:ops]{p.~\pageref*{nt:ops}}}\\
+$S_{ij}$, $G_{ij}$, $K_{ij}$; $S$, $G$ & Transfer operators of a chain between faces $i$, $j$; their edge values & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:ops]{p.~\pageref*{nt:ops}}}\\
+$Q$ & The matrix $H^{-1}DH^{-1}$, which spans the critical direction & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+$d_p$, $z_i$ & Constant of the determinant, rescaled parameters $\Ln y_i$ & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:dp]{p.~\pageref*{nt:dp}}}; Lem.~\ref*{lem:sing}, \mbox{\hyperref[lem:sing]{p.~\pageref*{lem:sing}}}\\
+$N$, $W^N_{g,f}$ & Set of faces at the lower edge, weighted sum over maps & \mbox{\cref{sec:schemes}} & Eq.~\eqref{eq:W}, \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}}\\
+$s$, $\Sch_{g,f}$, $e$, $v$ & Scheme (in \cref{sec:schemes}), set of schemes, numbers of its edges and vertices & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:scheme]{p.~\pageref*{nt:scheme}}}; Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:Sch]{p.~\pageref*{nt:Sch}}}\\
+$\Delta$, $\alpha$, $\gamma$, $\sigma$ & Darts of a scheme; edge, face and vertex permutations & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:darts]{p.~\pageref*{nt:darts}}}\\
+$\delta$, $i(\delta)$, $a_\delta$, $b_\delta$ & A dart, its face, the states at its two ends & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:darts]{p.~\pageref*{nt:darts}}}\\
+$\zeta$, $K^\zeta_{ij}$, $\KK^\zeta_{ij}$ & Sign of a chain, signed chain operator, its array of entries & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:KK]{p.~\pageref*{nt:KK}}}\\
+$Z^N_s$, $Z_s$ & Weight of all decorations of the scheme $s$, and the case $N=\emptyset$ & \mbox{\cref{sec:schemes}} & Prop.~\ref*{prop:scheme}, \mbox{\hyperref[prop:scheme]{p.~\pageref*{prop:scheme}}}\\
+$\Omega_{g,f}$ & Limit of the genus $g$ term & \mbox{\cref{sec:schemes}} & Eq.~\eqref{eq:Omega}, \mbox{\hyperref[nt:Omega]{p.~\pageref*{nt:Omega}}}\\
+$\ell$ & Generating function of plane trees with one face & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}}\\
+$\nu^N_{g,f,n}$, $\nu_{g,f,n}$, $t$ & Measures on rescaled face lengths and their variable & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}}\\
+$\nu_f$ & Limit of $\sum_g\nu_{g,f,n}$ & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:nuf]{p.~\pageref*{nt:nuf}}}\\
+$x_k$, $\eps$, $\xi^\eps_n$, $\eta^\eps_n$ & Normalized eigenvalues, sign of an edge, weighted and unweighted eigenvalue measures & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}}\\
+$h$, $P_h$, $P_{n,h}$, $c^\eps_j$ & Test function on lengths (in \cref{sec:eigen}), its transforms, trace coefficients & \mbox{\cref{sec:eigen}} & Eq.~\eqref{eq:trace}, \mbox{\hyperref[nt:Ph]{p.~\pageref*{nt:Ph}}}\\
+$\NN_n$, $\NN_\eps$ & Moment measures of $\xi^\eps_n$ and their limit & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:NN]{p.~\pageref*{nt:NN}}}; Prop.~\ref*{prop:moments}, \mbox{\hyperref[prop:moments]{p.~\pageref*{prop:moments}}}\\
+$\Theta$ & Laplace transform of the limit of the moment measures & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}}\\
+$\AP$, $\AP'$ & The Airy point process as a random measure, and an independent copy & \mbox{\cref{sec:proof}} & Sec.~\ref*{sec:proof}, \mbox{\hyperref[nt:AP]{p.~\pageref*{nt:AP}}}\\
+$\pi$, $|\pi|$ & Noncrossing perfect matching of the letters of a path and its number of pairs & \mbox{\cref{sec:tree}} & Sec.~\ref*{sec:tree}, \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+$B$, $P_l$, $P_W$ & The matrix $H(\sum_lC_lHC_l)H$, the matrices $\sqrt u\,HC_l$ and their products along a word & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:Bmat]{p.~\pageref*{nt:Bmat}}}\\
+$U_+$, $a$, $c$, $c'$ & Block of the chain operator on the symmetric vectors and its abbreviated entries & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:Uplus]{p.~\pageref*{nt:Uplus}}}\\
+$A(y_i,y_j)$, $A_0$, $A_1$, $A_2$ & The matrix $I-G_{ij}S_{ij}$, its value at the edge and its first-order terms & \mbox{\cref{sec:chain}} & Sec.~\ref*{sec:chain}, \mbox{\hyperref[nt:Amat]{p.~\pageref*{nt:Amat}}}\\
+$r$, $l_1,\dots,l_r$, $P_\delta$ & Length of the chain replacing an edge of a scheme, its letters, and the product of matrices along a dart & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:chain]{p.~\pageref*{nt:chain}}}\\
+$r_i$ & The square root $\sqrt{z_i}$ in the example of three faces & \mbox{\cref{sec:schemes}} & Sec.~\ref*{sec:schemes}, \mbox{\hyperref[nt:ri]{p.~\pageref*{nt:ri}}}\\
+$b$, $m$ & Side of the box $(0,b]^f$ of face lengths and the number of edges of a map & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:box]{p.~\pageref*{nt:box}}}\\
+$B$, $\kappa_\infty(B)$ & Block of a set partition and its limiting cumulant & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+$r$ & Position of an atom of a rescaled measure, the argument of $P_h$ & \mbox{\cref{sec:eigen}} & Sec.~\ref*{sec:eigen}, \mbox{\hyperref[nt:Ph]{p.~\pageref*{nt:Ph}}}\\
+$s$, $x$, $b$, $\sum^{*}$ & In the tail bound: the deviation, $x=s/\Ln_n$, a free parameter and the sum over even $j\in[b\Ln_n/2,b\Ln_n]$ & \mbox{\cref{sec:proof}} & Sec.~\ref*{sec:proof}, \mbox{\hyperref[nt:tail]{p.~\pageref*{nt:tail}}}\\
+$\Lambda$ & Cut-off on the rescaled eigenvalue axis & \mbox{\cref{sec:eigen}} & Prop.~\ref*{prop:count}, \mbox{\hyperref[prop:count]{p.~\pageref*{prop:count}}}\\
+\end{longtable}
+
+\end{document}
